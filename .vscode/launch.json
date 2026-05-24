@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot Demo",
+            "request": "launch",
+            "mainClass": "com.example.demo.DemoApplication",
+            "projectName": "springboot-demo",
+            "cwd": "${workspaceFolder}/springboot-demo",
+            "preLaunchTask": "maven-compile-springboot-demo"
+        }
+    ]
+}

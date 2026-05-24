@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Boot Demo</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 640px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            line-height: 1.6;
+            color: #1a1a1a;
+        }
+        h1 { font-size: 1.75rem; }
+        button {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 1px solid #2563eb;
+            background: #2563eb;
+            color: #fff;
+            border-radius: 6px;
+        }
+        button:hover { background: #1d4ed8; }
+        pre {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f4f4f5;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spring Boot 简单示例</h1>
+    <p>这是首页。点击下方按钮会调用 <code>/api/hello</code> 接口。</p>
+    <button type="button" id="callApi">调用接口</button>
+    <pre id="result">（接口返回会显示在这里）</pre>
+
+    <script>
+        document.getElementById('callApi').addEventListener('click', async () => {
+            const el = document.getElementById('result');
+            el.textContent = '请求中...';
+            try {
+                const res = await fetch('/api/hello');
+                const data = await res.json();
+                el.textContent = JSON.stringify(data, null, 2);
+            } catch (e) {
+                el.textContent = '请求失败: ' + e.message;
+            }
+        });
+    </script>
+</body>
+</html>

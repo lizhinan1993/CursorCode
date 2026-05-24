@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "maven-compile-springboot-demo",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["-q", "compile"],
+            "options": {
+                "cwd": "${workspaceFolder}/springboot-demo"
+            },
+            "group": "build"
+        }
+    ]
+}
